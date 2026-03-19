@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextStepNote Lab</title>
+    <meta
+      name="description"
+      content="NextStepNote Lab turns a messy project update into clear next actions, owner notes, a blocker warning, and a forwardable follow-up message."
+    />
+    <meta property="og:title" content="NextStepNote Lab" />
+    <meta
+      property="og:description"
+      content="Convert scattered updates into a tighter execution note."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Follow-up tool for operators and client teams</p>
+          <h1>NextStepNote Lab</h1>
+          <p class="hero-text">
+            Turn a fuzzy project conversation into a clean next-step plan,
+            priority owners, risk note, and a message you can send right away.
+          </p>
+        </div>
+        <div class="hero-side">
+          <p class="mini-label">Useful for</p>
+          <ul>
+            <li>post-call recaps</li>
+            <li>client delivery updates</li>
+            <li>internal action handoffs</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <section class="panel">
+          <div class="section-head">
+            <h2>Input</h2>
+            <p>Describe the project state and what still needs motion.</p>
+          </div>
+
+          <form id="noteForm">
+            <label>
+              Project or account
+              <input
+                id="project"
+                name="project"
+                type="text"
+                placeholder="Retention email sprint"
+              />
+            </label>
+
+            <label>
+              Current situation
+              <input
+                id="status"
+                name="status"
+                type="text"
+                placeholder="Drafts are ready but approvals are drifting"
+              />
+            </label>
+
+            <label>
+              Open action items
+              <textarea
+                id="actions"
+                name="actions"
+                rows="6"
+                placeholder="Approve email 1 copy&#10;Confirm promo code&#10;Upload final product images&#10;Review send timing"
+              ></textarea>
+            </label>
+
+            <label>
+              Main blocker
+              <input
+                id="blocker"
+                name="blocker"
+                type="text"
+                placeholder="Client feedback is split across email and chat"
+              />
+            </label>
+
+            <label>
+              Desired outcome
+              <input
+                id="outcome"
+                name="outcome"
+                type="text"
+                placeholder="Get to final send-ready approval by tomorrow"
+              />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Build Next-Step Note</button>
+              <button type="button" id="sampleBtn" class="ghost">Load Sample</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="section-head">
+            <h2>Output</h2>
+            <p>Copy the blocks into Slack, email, Notion, or a handoff doc.</p>
+          </div>
+
+          <div class="card-grid">
+            <article class="card">
+              <div class="card-head">
+                <h3>Next Actions</h3>
+                <button data-copy="nextActions">Copy</button>
+              </div>
+              <pre id="nextActions"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Owner Notes</h3>
+                <button data-copy="owners">Copy</button>
+              </div>
+              <pre id="owners"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Blocker Warning</h3>
+                <button data-copy="warning">Copy</button>
+              </div>
+              <pre id="warning"></pre>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Follow-up Message</h3>
+                <button data-copy="message">Copy</button>
+              </div>
+              <pre id="message"></pre>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <div>
+          <p class="mini-label">Crypto payout wallet</p>
+          <code id="walletAddress">0xB3e9568A9cbB624403743340358c85CCce130893</code>
+        </div>
+        <button id="copyWallet" class="ghost">Copy Wallet</button>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
